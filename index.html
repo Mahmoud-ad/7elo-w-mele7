@@ -1155,419 +1155,434 @@
       </div>
     </footer>
 
-    <script>
-      let products = [];
-      let cart = [];
-      let currentCategory = "الكل";
-      const USD_TO_LL = 90000;
-      const currencyState = {};
+   <script>
+  // ✅ Step 1: Add your full JSON data inside this array
+  const products = [
+    // ⬇️ Add all your product objects here (like { id, name, price, image, ... })
+     {
+    "id": 1,
+    "name": "فول سوداني",
+    "price": 5,
+    "image": "https://tse2.mm.bing.net/th/id/OIP.7Etwr-y2i48Wefu5AYwedQHaHa?pid=Api&P=0&h=220",
+    "description": "فول سوداني مقلي ومملح",
+    "category": "مكسرات",
+    "quantity": 100
+  },
+  {
+    "id": 2,
+    "name": "بزورات مشكل",
+    "price": 5.55,
+    "image": "https://alepposhop.eu/oampohyx/2022/04/%D9%85%D8%AF%D8%AE%D9%86%D8%A9.jpeg",
+    "description": "مزيج من البذور اللذيذة والصحية",
+    "category": "مكسرات وبذور",
+    "quantity": 80
+  },
+  {
+    "id": 3,
+    "name": "كريكري مدخن",
+    "price": 5,
+    "image": "https://mahmasa.de/img/p/1/2/4/1/1241-home_default.jpg",
+    "description": "كريكري ذو طعم مدخن رائع",
+    "category": "مكسرات",
+    "quantity": 50
+  },
+  {
+    "id": 4,
+    "name": "كريكري عادي",
+    "price": 5,
+    "image": "https://alrayhanjo.com/wp-content/uploads/2023/02/FNR028-800x622.jpg",
+    "description": "كريكري عادي ومقرمش",
+    "category": "مكسرات",
+    "quantity": 70
+  },
+  {
+    "id": 5,
+    "name": "كريكري جبنة",
+    "price": 5,
+    "image": "https://papanutbutter.com/ar/wp-content/uploads/2024/03/Peanut-Krikri-Spicy_resize.jpg",
+    "description": "كريكري بنكهة الجبنة المميزة",
+    "category": "مكسرات",
+    "quantity": 40
+  },
+  {
+    "id": 6,
+    "name": "قضامة كريكري",
+    "price": 6.65,
+    "image": "https://media.zid.store/251f8cac-41b0-4cb4-93af-a02092725485/77843cf7-60b9-4d92-a290-32f67f07a90c.jpg",
+    "description": "تشكيلة كريكري لذيذة",
+    "category": "مكسرات",
+    "quantity": 30
+  },
+  {
+    "id": 7,
+    "name": "فستق حلبي حلو",
+    "price": 16.65,
+    "image": "https://tse4.mm.bing.net/th/id/OIP.F3hTwjLpNJ86ThhRXA8SdgHaHa?pid=Api&P=0&h=220",
+    "description": "فستق حلبي حلو مقشر",
+    "category": "قلوبات",
+    "quantity": 60
+  },
+  {
+    "id": 9,
+    "name": "مخلوطه قلوبات",
+    "price": 16.65,
+    "image": "https://moshtarecdn.click/images/originals/06-11-2024_0352pme97f3d5bb25797ddf549.jpg",
+    "description": "تشكيلة مكسرات متنوعة",
+    "category": "قلوبات",
+    "quantity": 40
+  },
+  {
+    "id": 10,
+    "name": "لوز مدخن",
+    "price": 12.25,
+    "image": "https://tse4.explicit.bing.net/th/id/OIP.rR2-yNqjckbpZl6mOlzuwAHaD4?pid=Api&P=0&h=220",
+    "description": "لوز مدخن ومقرمش",
+    "category": "قلوبات",
+    "quantity": 50
+  },
+  {
+    "id": 11,
+    "name": "لوز عادي",
+    "price": 12.25,
+    "image": "https://png.pngtree.com/thumb_back/fw800/background/20231224/pngtree-top-view-of-almonds-a-nutritious-texture-background-for-healthy-eating-image_13841804.png",
+    "description": "لوز عادي طازج",
+    "category": "قلوبات",
+    "quantity": 70
+  },
+  {
+    "id": 12,
+    "name": "لوز كركري",
+    "price": 12.25,
+    "image": "https://alrayhanjo.com/wp-content/uploads/2023/02/FNU024-scaled.jpg",
+    "description": "لوز كركري مقرمش",
+    "category": "قلوبات",
+    "quantity": 40
+  },
+  {
+    "id": 13,
+    "name": "كاجو عادي",
+    "price": 16.65,
+    "image": "https://sweet-saray.com/image/catalog/cachea-mew.jpg",
+    "description": "كاجو عادي ولذيذ",
+    "category": "قلوبات",
+    "quantity": 50
+  },
+  {
+    "id": 14,
+    "name": "كاجو مدخن",
+    "price": 16.65,
+    "image": "https://tse3.mm.bing.net/th/id/OIP.jF58UVixd25sug8BMpMo1wHaHa?pid=Api&P=0&h=220",
+    "description": "كاجو مدخن بنكهة رائعة",
+    "category": "قلوبات",
+    "quantity": 40
+  },
+  {
+    "id": 15,
+    "name": "كاجو بي اشرو",
+    "price": 15,
+    "image": "https://media.zid.store/thumbs/bab339e4-dd66-4855-bf39-3b22a70cfba4/74463249-483b-4355-9620-b184ee65c79a-thumbnail-1000x1000-70.jpg",
+    "description": "كاجو مع قشر الإشرو",
+    "category": "قلوبات",
+    "quantity": 30
+  },
+  {
+    "id": 8,
+    "name": "فستق حلبي مالح",
+    "price": 16.65,
+    "image": "https://tse4.mm.bing.net/th/id/OIP.F3hTwjLpNJ86ThhRXA8SdgHaHa?pid=Api&P=0&h=220",
+    "description": "فستق حلبي مملح",
+    "category": "قلوبات",
+    "quantity": 50
+  },
+  {
+    "id": 16,
+    "name": "كاجو كركري",
+    "price": 12.25,
+    "image": "https://media.zid.store/a0248980-74dc-4e3a-ac92-bb4c7bf6f589/8f3a4e6f-4324-4088-bc01-a6ab7cbcf229.jpeg",
+    "description": "كاجو كركري ومقرمش",
+    "category": "قلوبات",
+    "quantity": 25
+  },
+  {
+    "id": 17,
+    "name": "تشيبس مشكل",
+    "price": 4.45,
+    "image": "https://www.atyabtabkha.com/tachyon/sites/2/2023/10/%D8%AA%D8%B4%D9%8A%D8%A8%D8%B3.jpg",
+    "description": "تشكيلة شيبس متنوعة",
+    "category": "سناكس",
+    "quantity": 100
+  },
+  {
+    "id": 18,
+    "name": "سيني",
+    "price": 7.25,
+    "image": "https://media.zid.store/thumbs/bab339e4-dd66-4855-bf39-3b22a70cfba4/6773bd68-03fc-44f3-b164-4e837e5fd412-thumbnail-1000x1000.png",
+    "description": "سيني مكسرات خفيفة",
+    "category": "مكسرات",
+    "quantity": 70
+  },
+  {
+    "id": 19,
+    "name": "بندق",
+    "price": 17.8,
+    "image": "https://alrayhanjo.com/wp-content/uploads/2022/05/FNR023-2-scaled.jpg",
+    "description": "بندق طازج ومقشور",
+    "category": "قلوبات",
+    "quantity": 50
+  },
+  {
+    "id": 20,
+    "name": "بزر دوار شمس حلو و مالح",
+    "price": 5,
+    "image": "https://papanutbutter.com/ar/wp-content/uploads/2024/03/Sunflower-Roasted-Salted_resize.jpg",
+    "description": "بزر دوار شمس حلو و مالح",
+    "category": "بذور",
+    "quantity": 100
+  },
+  {
+    "id": 21,
+    "name": "بزر مصري",
+    "price": 5,
+    "image": "https://xocolatlamore.com/wp-content/uploads/2024/04/%D9%85%D9%83%D8%B3%D8%B1%D8%A7%D8%AA-1-700.-.webp",
+    "description": "بزر مصري",
+    "category": "بذور",
+    "quantity": 100
+  },
+  {
+    "id": 22,
+    "name": "بزر شمم",
+    "price": 6.65,
+    "image": "https://cdn.moshtare.com/images/originals/12-20-2022_0131pm98fbadb73ebb364636f000055.jpg",
+    "description": "بزر شمم",
+    "category": "بذور",
+    "quantity": 100
+  },
+  {
+    "id": 23,
+    "name": "بزر لاقتين حلو و مالح",
+    "price": 6.95,
+    "image": "https://zoufashop.com/wp-content/uploads/2025/06/%D8%A8%D8%B2%D8%B1_%D8%A7%D8%A8%D9%8A%D8%B6_%D9%85%D8%A7%D9%84%D8%AD.webp",
+    "description": "بزر لاكتين حلو و مالح",
+    "category": "بذور",
+    "quantity": 100
+  },
+  {
+    "id": 24,
+    "name": "فستق بي اشرو حلو و مالح",
+    "price": 5,
+    "image": "",
+    "description": "فستق بي اشرو حلو و مالح",
+    "category": "مكسرات",
+    "quantity": 50
+  },
+  {
+    "id": 25,
+    "name": "ماكاديميا",
+    "price": 30,
+    "image": "https://media.zid.store/251f8cac-41b0-4cb4-93af-a02092725485/870b706b-7909-4b07-ae85-080732409551.jpg",
+    "description": "ماكاديميا طازجة",
+    "category": "قلوبات",
+    "quantity": 20
+  },
+  {
+    "id": 26,
+    "name": "ذرة مدخن و جبنة",
+    "price": 5.55,
+    "image": "https://cdn.makane.com/20220206-store-snlo/products/17090613/41630575.jpg",
+    "description": "دورا بنكهة مدخن و جبنة",
+    "category": "مكسرات",
+    "quantity": 40
+  },
 
-      // Fetch products from items.json
-      fetch("items.json")
-        .then((response) => {
-          if (!response.ok) throw new Error("Failed to load items.json");
-          return response.json();
-        })
-        .then((data) => {
-          products = data;
-          renderFilters();
-          renderProducts();
-        })
-        .catch((error) => console.error("Error loading JSON:", error));
+  {
+    "id": 27,
+    "name": "jelly",
+    "price": 5.55,
+    "image": "https://www.daffydowndilly.co.uk/wp-content/uploads/2017/09/jelly-sweet-box-5.jpg",
+    "description": "jelly",
+    "category": "حلويات",
+    "quantity": 40
+  },
+  {
+    "id": 28,
+    "name": "smarties",
+    "price": 5.55,
+    "image": "https://cdn.pixabay.com/photo/2012/06/27/15/02/candy-50838_1280.jpg",
+    "description": "smarties",
+    "category": "حلويات",
+    "quantity": 50
+  },
+  {
+    "id": 29,
+    "name": "ملبس شوكولاته",
+    "price": 5.55,
+    "image": "https://www.hannagtest.com/image/cache/catalog/products_2/2/3/1-1024x872.jpg",
+    "description": "ملبس شوكولاته ",
+    "category": "حلويات",
+    "quantity": 60
+  },
+  {
+    "id": 30,
+    "name": "ملبس باللوز",
+    "price": 7.25,
+    "image": "https://al-hamawi.com/wp-content/uploads/2022/02/df0aed23-93ee-4a22-9562-198cae659678.jpeg",
+    "description": "ملبس باللوز",
+    "category": "حلويات",
+    "quantity": 50
+  },
+  {
+    "id": 31,
+    "name": "ملبس قضامة",
+    "price": 8.5,
+    "image": "https://www.alkorraha.de/cdn/shop/files/1695720145.jpg?v=1702642853&width=533",
+    "description": "ملبس قضامة",
+    "category": "حلويات",
+    "quantity": 40
+  },
+  {
+    "id": 32,
+    "name": "حجر تركي شوكولاته",
+    "price": 5.55,
+    "image": "https://alrabeaa.com/data/products/%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D9%87-%D8%AD%D8%AC%D8%A4+.png",
+    "description": "حجر تركي شوكولاته",
+    "category": "حلويات",
+    "quantity": 30
+  }
 
-      // Dark mode toggle
-      function toggleDarkMode() {
-        document.body.classList.toggle("dark-mode");
-      }
 
-      // Toast notification
-      function showToast(message) {
-        const toast = document.getElementById("toast");
-        toast.textContent = message;
-        toast.classList.add("show");
-        setTimeout(() => toast.classList.remove("show"), 3000);
-      }
+  ];
 
-      // Admin modal
-      function openAdminModal() {
-        document.getElementById("adminModal").classList.add("active");
-      }
+  // ✅ Step 2: Rest of your website logic
+  let cart = [];
+  let currentCategory = "الكل";
+  const USD_TO_LL = 90000;
+  const currencyState = {};
 
-      function checkAdminPassword() {
-        const password = document.getElementById("adminPassword").value;
-        if (password === "adminAhmad@123") {
-          showToast("تم تسجيل الدخول بنجاح");
-          document.getElementById("adminModal").classList.remove("active");
-        } else {
-          showToast("كلمة المرور غير صحيحة");
-        }
-      }
+  renderFilters();
+  renderProducts();
 
-      // Categories
-      function getCategories() {
-        const categories = ["الكل"];
-        products.forEach((p) => {
-          if (!categories.includes(p.category)) categories.push(p.category);
-        });
-        return categories;
-      }
+  // ✅ Dark mode toggle
+  function toggleDarkMode() {
+    document.body.classList.toggle("dark-mode");
+  }
 
-      function renderFilters() {
-        const filterSection = document.getElementById("filterSection");
-        const categories = getCategories();
-        filterSection.innerHTML = categories
-          .map(
-            (cat) =>
-              `<button class="filter-btn ${
-                cat === currentCategory ? "active" : ""
-              }" onclick="filterByCategory('${cat}')">${cat}</button>`
-          )
-          .join("");
-      }
+  // ✅ Toast message
+  function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 3000);
+  }
 
-      function filterByCategory(category) {
-        currentCategory = category;
-        renderFilters();
-        renderProducts();
-      }
-
-      // Calculator toggle
-      function toggleCalculator(productId) {
-        const calculator = document.getElementById(`calculator-${productId}`);
-        const button = document.getElementById(`toggle-btn-${productId}`);
-        calculator.classList.toggle("show");
-        button.classList.toggle("active");
-      }
-
-      // Currency toggle
-      function toggleCurrency(productId, type) {
-        if (!currencyState[productId])
-          currencyState[productId] = { amount: "USD", grams: "USD" };
-        currencyState[productId][type] =
-          currencyState[productId][type] === "USD" ? "LBP" : "USD";
-
-        const btns = document.querySelectorAll(
-          `#currency-${type}-${productId} .currency-btn`
-        );
-        btns.forEach((btn) => btn.classList.remove("active"));
-        document
-          .getElementById(
-            `${type}-${currencyState[productId][type]}-${productId}`
-          )
-          .classList.add("active");
-      }
-
-      // Render products
-      function renderProducts() {
-        const grid = document.getElementById("productsGrid");
-        const searchTerm = document
-          .getElementById("searchInput")
-          .value.toLowerCase();
-
-        let filteredProducts = products.filter((p) =>
-          p.name.toLowerCase().includes(searchTerm)
-        );
-        if (currentCategory !== "الكل")
-          filteredProducts = filteredProducts.filter(
-            (p) => p.category === currentCategory
-          );
-
-        if (filteredProducts.length === 0) {
-          grid.innerHTML = `
-      <div class="empty-state">
-        <i class="fas fa-coffee"></i>
-        <h2>لا توجد منتجات</h2>
-        <p>لم يتم العثور على أي منتجات</p>
-      </div>
-    `;
-          return;
-        }
-
-        grid.innerHTML = filteredProducts
-          .map((product) => {
-            if (!currencyState[product.id])
-              currencyState[product.id] = { amount: "USD", grams: "USD" };
-
-            return `
-    <div class="product-card">
-      <img src="${product.image || ""}" alt="${
-              product.name
-            }" class="product-image" 
-        onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22><rect fill=%22%23d4a574%22 width=%22400%22 height=%22300%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Cairo%22 font-size=%2240%22 fill=%22%23fff%22>☕</text></svg>'">
-      <div class="product-info">
-        <h3 class="product-name">${product.name}</h3>
-        <p class="product-price">${product.price.toLocaleString()} $ / كيلو</p>
-
-        <button class="toggle-calc-btn" id="toggle-btn-${
-          product.id
-        }" onclick="toggleCalculator(${product.id})">
-          <i class="fas fa-calculator"></i>
-          <span>فتح الحاسبة</span>
-          <i class="fas fa-chevron-down"></i>
+  // ✅ Create category filters
+  function renderFilters() {
+    const filterContainer = document.getElementById("filters");
+    const categories = ["الكل", ...new Set(products.map(p => p.category))];
+    filterContainer.innerHTML = categories
+      .map(
+        cat => `
+        <button 
+          class="filter-btn ${cat === currentCategory ? "active" : ""}" 
+          onclick="filterProducts('${cat}')">
+          ${cat}
         </button>
+      `
+      )
+      .join("");
+  }
 
-        <div class="calculator" id="calculator-${product.id}">
-          <div class="input-with-toggle">
-            <input type="text" class="calc-input" placeholder="أدخل المبلغ" 
-              onkeyup="calculateGrams(${product.id}, this.value, ${
-              product.price
-            })" 
-              id="amount-input-${product.id}">
-            <div class="currency-toggle" id="currency-amount-${product.id}">
-              <button class="currency-btn active" id="amount-USD-${
-                product.id
-              }" onclick="toggleCurrency(${product.id}, 'amount')">$</button>
-              <button class="currency-btn" id="amount-LBP-${
-                product.id
-              }" onclick="toggleCurrency(${product.id}, 'amount')">L.L</button>
-            </div>
-          </div>
-          <div class="calc-result" id="grams-${product.id}">الكمية: 0 غرام</div>
+  // ✅ Filter by category
+  function filterProducts(category) {
+    currentCategory = category;
+    renderFilters();
+    renderProducts();
+  }
 
-          <input type="number" class="calc-input" placeholder="أدخل الكمية (غرام)" 
-            onkeyup="calculatePrice(${product.id}, this.value, ${
-              product.price
-            })" 
-            id="grams-input-${product.id}">
-          <div class="calc-result" id="price-${product.id}">السعر: 0 $</div>
-        </div>
+  // ✅ Render products grid
+  function renderProducts() {
+    const grid = document.getElementById("product-grid");
+    const filteredProducts =
+      currentCategory === "الكل"
+        ? products
+        : products.filter(p => p.category === currentCategory);
 
-        <div class="product-actions">
-          <button class="btn btn-primary" onclick="addToCart(${product.id})">
-            <i class="fas fa-cart-plus"></i> أضف للسلة
-          </button>
-          <button class="btn btn-secondary" onclick="viewDetails(${
-            product.id
-          })">
-            <i class="fas fa-info-circle"></i> التفاصيل
-          </button>
-        </div>
+    grid.innerHTML = filteredProducts
+      .map(
+        product => `
+      <div class="product-card">
+        <img src="${product.image}" alt="${product.name}" class="product-image"
+          onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22><rect fill=%22%23ccc%22 width=%22400%22 height=%22300%22/><text x=%2250%22 y=%22160%22 font-size=%2220%22>Image not found</text></svg>'">
+        <h3>${product.name}</h3>
+        <p>${product.description}</p>
+        <p class="price" id="price-${product.id}">${product.price} $</p>
+        <button class="btn" onclick="toggleCurrency(${product.id}, ${product.price})">تحويل العملة</button>
+        <button class="btn add-to-cart" onclick="addToCart(${product.id})">أضف إلى السلة</button>
       </div>
-    </div>
-    `;
-          })
-          .join("");
-      }
+    `
+      )
+      .join("");
+  }
 
-      // Calculator functions
-      function calculateGrams(productId, input, pricePerKg) {
-        const amount = parseFloat(input.replace(/[^\d.]/g, ""));
-        const isLBP = currencyState[productId].amount === "LBP";
-        if (!amount || amount <= 0)
-          return (document.getElementById(`grams-${productId}`).textContent =
-            "الكمية: 0 غرام");
-        const usdAmount = isLBP ? amount / USD_TO_LL : amount;
-        const grams =parseInt((usdAmount / pricePerKg) * 1000) ;
-        document.getElementById(
-          `grams-${productId}`
-        ).textContent = `الكمية: ${grams.toLocaleString()} غرام`;
-      }
+  // ✅ Currency toggle
+  function toggleCurrency(id, priceUSD) {
+    const priceElement = document.getElementById(`price-${id}`);
+    if (!currencyState[id]) {
+      const priceLL = (priceUSD * USD_TO_LL).toLocaleString("ar-LB");
+      priceElement.textContent = `${priceLL} ل.ل`;
+      currencyState[id] = true;
+    } else {
+      priceElement.textContent = `${priceUSD} $`;
+      currencyState[id] = false;
+    }
+  }
 
-      function calculatePrice(productId, grams, pricePerKg) {
-        if (!grams || grams <= 0)
-          return (document.getElementById(`price-${productId}`).textContent =
-            "السعر: 0 $");
-        const priceUSD = (grams / 1000) * pricePerKg;
-        const priceLL = priceUSD * USD_TO_LL;
-        document.getElementById(
-          `price-${productId}`
-        ).textContent = `السعر: ${priceUSD.toFixed(
-          2
-        )} $ / ${priceLL.toLocaleString()} L.L`;
-      }
+  // ✅ Add to cart
+  function addToCart(id) {
+    const product = products.find(p => p.id === id);
+    if (!product) return;
 
-      // Cart functions
-      function addToCart(productId) {
-        const product = products.find((p) => p.id === productId);
-        const gramsInput = document.getElementById(`grams-input-${productId}`);
-        const amountInput = document.getElementById(
-          `amount-input-${productId}`
-        );
+    const existing = cart.find(item => item.id === id);
+    if (existing) {
+      existing.quantity++;
+    } else {
+      cart.push({ ...product, quantity: 1 });
+    }
 
-        let grams = parseFloat(gramsInput.value) || 0;
-        let amount = parseFloat(amountInput.value.replace(/[^\d.]/g, "")) || 0;
-        const isLBP = currencyState[productId].amount === "LBP";
+    updateCart();
+    showToast("تمت الإضافة إلى السلة 🛒");
+  }
 
-        if (grams <= 0 && amount <= 0)
-          return showToast("الرجاء إدخال كمية أو مبلغ صحيح");
-        if (amount > 0 && grams <= 0) {
-          const usdAmount = isLBP ? amount / USD_TO_LL : amount;
-          grams = (usdAmount / product.price) * 1000;
-        }
-        if (grams <= 0) return showToast("الرجاء إدخال كمية صحيحة");
+  // ✅ Update cart display
+  function updateCart() {
+    const cartList = document.getElementById("cart-items");
+    const totalPriceElement = document.getElementById("total-price");
 
-        const existingItem = cart.find((item) => item.id === productId);
-        if (existingItem) existingItem.grams += grams;
-        else
-          cart.push({
-            id: productId,
-            name: product.name,
-            price: product.price,
-            grams,
-          });
+    if (cart.length === 0) {
+      cartList.innerHTML = "<p>السلة فارغة</p>";
+      totalPriceElement.textContent = "0 $";
+      return;
+    }
 
-        updateCartBadge();
-        showToast("تمت الإضافة للسلة بنجاح");
-        gramsInput.value = "";
-        amountInput.value = "";
-        document.getElementById(`price-${productId}`).textContent =
-          "السعر: 0 $";
-        document.getElementById(`grams-${productId}`).textContent =
-          "الكمية: 0 غرام";
-      }
+    cartList.innerHTML = cart
+      .map(
+        item => `
+        <li>
+          ${item.name} × ${item.quantity} 
+          <button class="remove-btn" onclick="removeFromCart(${item.id})">❌</button>
+        </li>
+      `
+      )
+      .join("");
 
-      function updateCartBadge() {
-        document.getElementById("cartBadge").textContent = cart.length;
-      }
+    const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    totalPriceElement.textContent = `${total.toFixed(2)} $`;
+  }
 
-      function openCart() {
-        const modal = document.getElementById("cartModal");
-        const cartItemsDiv = document.getElementById("cartItems");
-
-        if (cart.length === 0) {
-          cartItemsDiv.innerHTML = `
-      <div class="empty-state">
-        <i class="fas fa-shopping-cart"></i>
-        <h2>السلة فارغة</h2>
-        <p>لم تقم بإضافة أي منتجات بعد</p>
-      </div>
-    `;
-        } else {
-          const totalUSD = cart.reduce(
-            (sum, item) => sum + (item.price * item.grams) / 1000,
-            0
-          );
-          const totalLL = totalUSD * USD_TO_LL;
-
-          let cartHTML = "";
-          cart.forEach((item, index) => {
-            const itemUSD = (item.price * item.grams) / 1000;
-            const itemLL = itemUSD * USD_TO_LL;
-            cartHTML += `
-        <div class="cart-item">
-          <div class="cart-item-info">
-            <h3>${item.name}</h3>
-            <p>${item.grams.toLocaleString()} غرام - ${itemUSD.toFixed(
-              2
-            )} $ / ${itemLL.toLocaleString()} L.L</p>
-          </div>
-          <button class="remove-item" onclick="removeFromCart(${item.id})">
-            <i class="fas fa-trash"></i>
-          </button>
-        </div>
-      `;
-          });
-
-          cartHTML += `
-      <div class="cart-total">
-        المجموع الكلي: ${totalUSD.toFixed(
-          2
-        )} $ / ${totalLL.toLocaleString()} L.L
-      </div>
-      <button class="btn btn-whatsapp" onclick="sendWhatsApp()">
-        <i class="fab fa-whatsapp"></i> إرسال الطلب عبر واتساب
-      </button>
-    `;
-          cartItemsDiv.innerHTML = cartHTML;
-        }
-
-        modal.classList.add("active");
-      }
-
-      function closeCart() {
-        document.getElementById("cartModal").classList.remove("active");
-      }
-
-      function removeFromCart(productId) {
-        cart = cart.filter((item) => item.id !== productId);
-        updateCartBadge();
-        openCart();
-        showToast("تم حذف المنتج من السلة");
-      }
-
-      function sendWhatsApp() {
-        if (cart.length === 0) return showToast("السلة فارغة");
-
-        if (confirm("هل أنت متأكد من إرسال الطلب؟")) {
-          const totalUSD = cart.reduce(
-            (sum, item) => sum + (item.price * item.grams) / 1000,
-            0
-          );
-          const totalLL = totalUSD * USD_TO_LL;
-          let message =
-            "🛒 *طلب جديد من محمصة حلو و مالح*\n\n📋 *تفاصيل الطلب:*\n━━━━━━━━━━━━━━━━\n";
-
-          cart.forEach((item, index) => {
-            const itemUSD = (item.price * item.grams) / 1000;
-            const itemLL = itemUSD * USD_TO_LL;
-            message += `${index + 1}. *${
-              item.name
-            }*\n   الكمية: ${item.grams.toLocaleString()} غرام\n   السعر: ${itemUSD.toFixed(
-              2
-            )} $ / ${itemLL.toLocaleString()} L.L\n\n`;
-          });
-
-          message += `━━━━━━━━━━━━━━━━\n💰 *المجموع الكلي:* ${totalUSD.toFixed(
-            2
-          )} $ / ${totalLL.toLocaleString()} L.L\n\nشكراً لتعاملكم معنا ☕`;
-          window.open(
-            `https://wa.me/96170079799?text=${encodeURIComponent(message)}`,
-            "_blank"
-          );
-
-          cart = [];
-          updateCartBadge();
-          closeCart();
-          showToast("تم فتح واتساب لإرسال الطلب");
-        }
-      }
-
-      // Details modal
-      function viewDetails(productId) {
-        const product = products.find((p) => p.id === productId);
-        const modal = document.getElementById("detailsModal");
-
-        document.getElementById("detailsTitle").textContent = product.name;
-        document.getElementById("detailsBody").innerHTML = `
-    <img src="${product.image || ""}" alt="${
-          product.name
-        }" style="width:100%;height:300px;object-fit:cover;border-radius:10px;margin-bottom:1rem;" 
-      onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22><rect fill=%22%23d4a574%22 width=%22400%22 height=%22300%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Cairo%22 font-size=%2240%22 fill=%22%23fff%22>☕</text></svg>'">
-    <h3 style="font-size:1.5rem;color:var(--primary-color);margin-bottom:1rem;">${
-      product.name
-    }</h3>
-    <p style="font-size:1.3rem;color:var(--accent-color);font-weight:600;margin-bottom:1rem;">السعر: ${
-      product.price
-    } $ / كيلو</p>
-    <p style="font-size:1.1rem;color:var(--gold);font-weight:600;margin-bottom:1rem;">الفئة: ${
-      product.category
-    }</p>
-    <p style="line-height:1.8;color:var(--text-dark);">${
-      product.description || "منتج عالي الجودة من محمصة القهوة العربية..."
-    }</p>
-  `;
-        modal.classList.add("active");
-      }
-
-      function closeDetails() {
-        document.getElementById("detailsModal").classList.remove("active");
-      }
-
-      // Search input
-      document
-        .getElementById("searchInput")
-        .addEventListener("input", renderProducts);
-
-      // Click outside modal to close
-      window.addEventListener("click", (e) => {
-        if (e.target.classList.contains("modal"))
-          e.target.classList.remove("active");
-        if (e.target.classList.contains("admin-modal"))
-          e.target.classList.remove("active");
-      });
-
-      // Initial cart badge
-      updateCartBadge();
-    </script>
+  // ✅ Remove from cart
+  function removeFromCart(id) {
+    cart = cart.filter(item => item.id !== id);
+    updateCart();
+  }
+</script>
   </body>
 </html>
