@@ -1,0 +1,292 @@
+[
+  {
+    "id": 1,
+    "name": "فول سوداني",
+    "price": 5,
+    "image": "https://tse2.mm.bing.net/th/id/OIP.7Etwr-y2i48Wefu5AYwedQHaHa?pid=Api&P=0&h=220",
+    "description": "فول سوداني مقلي ومملح",
+    "category": "مكسرات",
+    "quantity": 100
+  },
+  {
+    "id": 2,
+    "name": "بزورات مشكل",
+    "price": 5.55,
+    "image": "https://alepposhop.eu/oampohyx/2022/04/%D9%85%D8%AF%D8%AE%D9%86%D8%A9.jpeg",
+    "description": "مزيج من البذور اللذيذة والصحية",
+    "category": "مكسرات وبذور",
+    "quantity": 80
+  },
+  {
+    "id": 3,
+    "name": "كريكري مدخن",
+    "price": 5,
+    "image": "https://mahmasa.de/img/p/1/2/4/1/1241-home_default.jpg",
+    "description": "كريكري ذو طعم مدخن رائع",
+    "category": "مكسرات",
+    "quantity": 50
+  },
+  {
+    "id": 4,
+    "name": "كريكري عادي",
+    "price": 5,
+    "image": "https://alrayhanjo.com/wp-content/uploads/2023/02/FNR028-800x622.jpg",
+    "description": "كريكري عادي ومقرمش",
+    "category": "مكسرات",
+    "quantity": 70
+  },
+  {
+    "id": 5,
+    "name": "كريكري جبنة",
+    "price": 5,
+    "image": "https://papanutbutter.com/ar/wp-content/uploads/2024/03/Peanut-Krikri-Spicy_resize.jpg",
+    "description": "كريكري بنكهة الجبنة المميزة",
+    "category": "مكسرات",
+    "quantity": 40
+  },
+  {
+    "id": 6,
+    "name": "قضامة كريكري",
+    "price": 6.65,
+    "image": "https://media.zid.store/251f8cac-41b0-4cb4-93af-a02092725485/77843cf7-60b9-4d92-a290-32f67f07a90c.jpg",
+    "description": "تشكيلة كريكري لذيذة",
+    "category": "مكسرات",
+    "quantity": 30
+  },
+  {
+    "id": 7,
+    "name": "فستق حلبي حلو",
+    "price": 16.65,
+    "image": "https://tse4.mm.bing.net/th/id/OIP.F3hTwjLpNJ86ThhRXA8SdgHaHa?pid=Api&P=0&h=220",
+    "description": "فستق حلبي حلو مقشر",
+    "category": "قلوبات",
+    "quantity": 60
+  },
+  {
+    "id": 9,
+    "name": "مخلوطه قلوبات",
+    "price": 16.65,
+    "image": "https://moshtarecdn.click/images/originals/06-11-2024_0352pme97f3d5bb25797ddf549.jpg",
+    "description": "تشكيلة مكسرات متنوعة",
+    "category": "قلوبات",
+    "quantity": 40
+  },
+  {
+    "id": 10,
+    "name": "لوز مدخن",
+    "price": 12.25,
+    "image": "https://tse4.explicit.bing.net/th/id/OIP.rR2-yNqjckbpZl6mOlzuwAHaD4?pid=Api&P=0&h=220",
+    "description": "لوز مدخن ومقرمش",
+    "category": "قلوبات",
+    "quantity": 50
+  },
+  {
+    "id": 11,
+    "name": "لوز عادي",
+    "price": 12.25,
+    "image": "https://png.pngtree.com/thumb_back/fw800/background/20231224/pngtree-top-view-of-almonds-a-nutritious-texture-background-for-healthy-eating-image_13841804.png",
+    "description": "لوز عادي طازج",
+    "category": "قلوبات",
+    "quantity": 70
+  },
+  {
+    "id": 12,
+    "name": "لوز كركري",
+    "price": 12.25,
+    "image": "https://alrayhanjo.com/wp-content/uploads/2023/02/FNU024-scaled.jpg",
+    "description": "لوز كركري مقرمش",
+    "category": "قلوبات",
+    "quantity": 40
+  },
+  {
+    "id": 13,
+    "name": "كاجو عادي",
+    "price": 16.65,
+    "image": "https://sweet-saray.com/image/catalog/cachea-mew.jpg",
+    "description": "كاجو عادي ولذيذ",
+    "category": "قلوبات",
+    "quantity": 50
+  },
+  {
+    "id": 14,
+    "name": "كاجو مدخن",
+    "price": 16.65,
+    "image": "https://tse3.mm.bing.net/th/id/OIP.jF58UVixd25sug8BMpMo1wHaHa?pid=Api&P=0&h=220",
+    "description": "كاجو مدخن بنكهة رائعة",
+    "category": "قلوبات",
+    "quantity": 40
+  },
+  {
+    "id": 15,
+    "name": "كاجو بي اشرو",
+    "price": 15,
+    "image": "https://media.zid.store/thumbs/bab339e4-dd66-4855-bf39-3b22a70cfba4/74463249-483b-4355-9620-b184ee65c79a-thumbnail-1000x1000-70.jpg",
+    "description": "كاجو مع قشر الإشرو",
+    "category": "قلوبات",
+    "quantity": 30
+  },
+  {
+    "id": 8,
+    "name": "فستق حلبي مالح",
+    "price": 16.65,
+    "image": "https://tse4.mm.bing.net/th/id/OIP.F3hTwjLpNJ86ThhRXA8SdgHaHa?pid=Api&P=0&h=220",
+    "description": "فستق حلبي مملح",
+    "category": "قلوبات",
+    "quantity": 50
+  },
+  {
+    "id": 16,
+    "name": "كاجو كركري",
+    "price": 12.25,
+    "image": "https://media.zid.store/a0248980-74dc-4e3a-ac92-bb4c7bf6f589/8f3a4e6f-4324-4088-bc01-a6ab7cbcf229.jpeg",
+    "description": "كاجو كركري ومقرمش",
+    "category": "قلوبات",
+    "quantity": 25
+  },
+  {
+    "id": 17,
+    "name": "تشيبس مشكل",
+    "price": 4.45,
+    "image": "https://www.atyabtabkha.com/tachyon/sites/2/2023/10/%D8%AA%D8%B4%D9%8A%D8%A8%D8%B3.jpg",
+    "description": "تشكيلة شيبس متنوعة",
+    "category": "سناكس",
+    "quantity": 100
+  },
+  {
+    "id": 18,
+    "name": "سيني",
+    "price": 7.25,
+    "image": "https://media.zid.store/thumbs/bab339e4-dd66-4855-bf39-3b22a70cfba4/6773bd68-03fc-44f3-b164-4e837e5fd412-thumbnail-1000x1000.png",
+    "description": "سيني مكسرات خفيفة",
+    "category": "مكسرات",
+    "quantity": 70
+  },
+  {
+    "id": 19,
+    "name": "بندق",
+    "price": 17.8,
+    "image": "https://alrayhanjo.com/wp-content/uploads/2022/05/FNR023-2-scaled.jpg",
+    "description": "بندق طازج ومقشور",
+    "category": "قلوبات",
+    "quantity": 50
+  },
+  {
+    "id": 20,
+    "name": "بزر دوار شمس حلو و مالح",
+    "price": 5,
+    "image": "https://papanutbutter.com/ar/wp-content/uploads/2024/03/Sunflower-Roasted-Salted_resize.jpg",
+    "description": "بزر دوار شمس حلو و مالح",
+    "category": "بذور",
+    "quantity": 100
+  },
+  {
+    "id": 21,
+    "name": "بزر مصري",
+    "price": 5,
+    "image": "https://xocolatlamore.com/wp-content/uploads/2024/04/%D9%85%D9%83%D8%B3%D8%B1%D8%A7%D8%AA-1-700.-.webp",
+    "description": "بزر مصري",
+    "category": "بذور",
+    "quantity": 100
+  },
+  {
+    "id": 22,
+    "name": "بزر شمم",
+    "price": 6.65,
+    "image": "https://cdn.moshtare.com/images/originals/12-20-2022_0131pm98fbadb73ebb364636f000055.jpg",
+    "description": "بزر شمم",
+    "category": "بذور",
+    "quantity": 100
+  },
+  {
+    "id": 23,
+    "name": "بزر لاقتين حلو و مالح",
+    "price": 6.95,
+    "image": "https://zoufashop.com/wp-content/uploads/2025/06/%D8%A8%D8%B2%D8%B1_%D8%A7%D8%A8%D9%8A%D8%B6_%D9%85%D8%A7%D9%84%D8%AD.webp",
+    "description": "بزر لاكتين حلو و مالح",
+    "category": "بذور",
+    "quantity": 100
+  },
+  {
+    "id": 24,
+    "name": "فستق بي اشرو حلو و مالح",
+    "price": 5,
+    "image": "",
+    "description": "فستق بي اشرو حلو و مالح",
+    "category": "مكسرات",
+    "quantity": 50
+  },
+  {
+    "id": 25,
+    "name": "ماكاديميا",
+    "price": 30,
+    "image": "https://media.zid.store/251f8cac-41b0-4cb4-93af-a02092725485/870b706b-7909-4b07-ae85-080732409551.jpg",
+    "description": "ماكاديميا طازجة",
+    "category": "قلوبات",
+    "quantity": 20
+  },
+  {
+    "id": 26,
+    "name": "ذرة مدخن و جبنة",
+    "price": 5.55,
+    "image": "https://cdn.makane.com/20220206-store-snlo/products/17090613/41630575.jpg",
+    "description": "دورا بنكهة مدخن و جبنة",
+    "category": "مكسرات",
+    "quantity": 40
+  },
+
+  {
+    "id": 27,
+    "name": "jelly",
+    "price": 5.55,
+    "image": "https://www.daffydowndilly.co.uk/wp-content/uploads/2017/09/jelly-sweet-box-5.jpg",
+    "description": "jelly",
+    "category": "حلويات",
+    "quantity": 40
+  },
+  {
+    "id": 28,
+    "name": "smarties",
+    "price": 5.55,
+    "image": "https://cdn.pixabay.com/photo/2012/06/27/15/02/candy-50838_1280.jpg",
+    "description": "smarties",
+    "category": "حلويات",
+    "quantity": 50
+  },
+  {
+    "id": 29,
+    "name": "ملبس شوكولاته",
+    "price": 5.55,
+    "image": "https://www.hannagtest.com/image/cache/catalog/products_2/2/3/1-1024x872.jpg",
+    "description": "ملبس شوكولاته ",
+    "category": "حلويات",
+    "quantity": 60
+  },
+  {
+    "id": 30,
+    "name": "ملبس باللوز",
+    "price": 7.25,
+    "image": "https://al-hamawi.com/wp-content/uploads/2022/02/df0aed23-93ee-4a22-9562-198cae659678.jpeg",
+    "description": "ملبس باللوز",
+    "category": "حلويات",
+    "quantity": 50
+  },
+  {
+    "id": 31,
+    "name": "ملبس قضامة",
+    "price": 8.5,
+    "image": "https://www.alkorraha.de/cdn/shop/files/1695720145.jpg?v=1702642853&width=533",
+    "description": "ملبس قضامة",
+    "category": "حلويات",
+    "quantity": 40
+  },
+  {
+    "id": 32,
+    "name": "حجر تركي شوكولاته",
+    "price": 5.55,
+    "image": "https://alrabeaa.com/data/products/%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D9%87-%D8%AD%D8%AC%D8%A4+.png",
+    "description": "حجر تركي شوكولاته",
+    "category": "حلويات",
+    "quantity": 30
+  }
+
+]
